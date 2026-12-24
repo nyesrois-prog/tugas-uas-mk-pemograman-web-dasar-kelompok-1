@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Workout Planner - Atur jadwal latihan, hitung kebutuhan kalori dan protein, serta pantau progres fitness.">
+    <title>FitTrack - Workout Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <h1>FITTRACK</h1>
+            <p>Workout & Nutrition Planner</p>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#workout">Workout</a></li>
+                <li><a href="#nutrition">Nutrition</a></li>
+                <li><a href="#calculator">Calculator</a></li>
+                <li><a href="#progress">Progress</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+            <h2>Dashboard</h2>
+            <p>Selamat datang di FitTrack! Pantau perjalanan fitness kamu.</p>
+
+            <div class="dashboard-cards">
+
+                <article class="card">
+                    <h3>Target Kalori</h3>
+                    <p id="calorie-target">2.000 kcal</p>
+                    <p>Per hari</p>
+                </article>
+
+                <article class="card">
+                    <h3>Target Protein</h3>
+                    <p id="protein-target">120 gram</p>
+                    <p>Per hari</p>
+                </article>
+
+                <article class="card">
+                    <h3>Workout Minggu Ini</h3>
+                    <p id="workout-count">0 / 5</p>
+                    <p>Sesi latihan selesai</p>
+                </article>
+
+                <article class="card">
+                    <h3>Berat Badan</h3>
+                    <p id="current-weight">70 kg</p>
+                    <p>Berat badan saat ini</p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- WORKOUT SCHEDULE -->
+        <section id="workout">
+            <h2>Jadwal Workout Mingguan</h2>
+            <p>Rencanakan latihan berdasarkan kelompok otot.</p>
+
+            <div class="workout-schedule">
+
+                <article class="workout-day">
+                    <h3>Senin - Chest & Triceps</h3>
+                    <ul>
+                        <li>Bench Press - 3 x 12</li>
+                        <li>Incline Dumbbell Press - 3 x 12</li>
+                        <li>Cable Fly - 3 x 15</li>
+                        <li>Triceps Pushdown - 3 x 12</li>
+                        <li>Overhead Triceps Extension - 3 x 12</li>
+                    </ul>
+                    <label>
+                        <input type="checkbox" name="workout-day">
+                        Workout Selesai
+                    </label>
+                </article>
+
+                <article class="workout-day">
+                    <h3>Selasa - Back & Biceps</h3>
+                    <ul>
+                        <li>Lat Pulldown - 3 x 12</li>
+                        <li>Seated Cable Row - 3 x 12</li>
+                        <li>Barbell Row - 3 x 10</li>
+                        <li>Dumbbell Curl - 3 x 12</li>
+                        <li>Hammer Curl - 3 x 12</li>
+                    </ul>
+                    <label>
+                        <input type="checkbox" name="workout-day">
+                        Workout Selesai
+                    </label>
+                </article>
+
+                <article class="workout-day">
+                    <h3>Rabu - Legs & Abs</h3>
+                    <ul>
+                        <li>Squat - 3 x 12</li>
+                        <li>Leg Press - 3 x 12</li>
+                        <li>Leg Curl - 3 x 12</li>
+                        <li>Calf Raises - 3 x 15</li>
+                        <li>Plank - 3 x 30 detik</li>
+                    </ul>
+                    <label>
+                        <input type="checkbox" name="workout-day">
+                        Workout Selesai
+                    </label>
+                </article>
+
+                <article class="workout-day">
+                    <h3>Kamis - Rest Day</h3>
+                    <p>Istirahat dan pemulihan otot.</p>
+                    <ul>
+                        <li>Stretching ringan</li>
+                        <li>Jalan santai</li>
+                        <li>Recovery</li>
+                    </ul>
+                </article>
+
+                <article class="workout-day">
+                    <h3>Jumat - Chest & Back</h3>
+                    <ul>
+                        <li>Bench Press - 3 x 12</li>
+                        <li>Pull Up - 3 x 10</li>
+                        <li>Incline Press - 3 x 12</li>
+                        <li>Barbell Row - 3 x 12</li>
+                        <li>Face Pull - 3 x 15</li>
+                    </ul>
+                    <label>
+                        <input type="checkbox" name="workout-day">
+                        Workout Selesai
+                    </label>
+                </article>
+
+                <article class="workout-day">
+                    <h3>Sabtu - Shoulders & Arms</h3>
+                    <ul>
+                        <li>Shoulder Press - 3 x 12</li>
+                        <li>Lateral Raises - 3 x 15</li>
+                        <li>Front Raises - 3 x 12</li>
+                        <li>Barbell Curl - 3 x 12</li>
+                        <li>Triceps Extension - 3 x 12</li>
+                    </ul>
+                    <label>
+                        <input type="checkbox" name="workout-day">
+                        Workout Selesai
+                    </label>
+                </article>
+
+                <article class="workout-day">
+                    <h3>Minggu - Full Rest</h3>
+                    <p>Hari istirahat total untuk pemulihan tubuh.</p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- NUTRITION TRACKER -->
+        <section id="nutrition">
+            <h2>Nutrition Tracker</h2>
+            <p>Pantau konsumsi kalori dan protein harian.</p>
+
+            <div class="nutrition-summary">
+
+                <article>
+                    <h3>Kalori Dikonsumsi</h3>
+                    <p id="calories-consumed">0 kcal</p>
+                    <p>Target: <span>2.000 kcal</span></p>
+                    <progress id="calorie-progress" value="0" max="2000"></progress>
+                </article>
+
+                <article>
+                    <h3>Protein Dikonsumsi</h3>
+                    <p id="protein-consumed">0 gram</p>
+                    <p>Target: <span>120 gram</span></p>
+                    <progress id="protein-progress" value="0" max="120"></progress>
+                </article>
+
+            </div>
+
+            <h3>Tambah Konsumsi Makanan</h3>
+
+            <form id="food-form">
+
+                <div>
+                    <label for="food-name">Nama Makanan</label>
+                    <input type="text" id="food-name" name="food-name"
+                        placeholder="Contoh: Dada ayam" required>
+                </div>
+
+                <div>
+                    <label for="food-calories">Kalori (kcal)</label>
+                    <input type="number" id="food-calories" name="food-calories"
+                        placeholder="Contoh: 250" min="0" required>
+                </div>
+
+                <div>
+                    <label for="food-protein">Protein (gram)</label>
+                    <input type="number" id="food-protein" name="food-protein"
+                        placeholder="Contoh: 30" min="0" required>
+                </div>
+
+                <button type="submit">Tambah Makanan</button>
+
+            </form>
+
+            <h3>Riwayat Makanan</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Makanan</th>
+                        <th>Kalori</th>
+                        <th>Protein</th>
+                    </tr>
+                </thead>
+                <tbody id="food-list">
+                    <tr>
+                        <td colspan="3">Belum ada data makanan.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+
+        <!-- CALORIE & PROTEIN CALCULATOR -->
+        <section id="calculator">
+            <h2>Calorie & Protein Calculator</h2>
+            <p>Hitung estimasi kebutuhan kalori dan protein harianmu.</p>
+
+            <form id="calculator-form">
+
+                <div>
+                    <label for="gender">Jenis Kelamin</label>
+                    <select id="gender" name="gender" required>
+                        <option value="">Pilih jenis kelamin</option>
+                        <option value="male">Laki-laki</option>
+                        <option value="female">Perempuan</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="age">Usia (tahun)</label>
+                    <input type="number" id="age" name="age"
+                        placeholder="Contoh: 22" min="15" max="100" required>
+                </div>
+
+                <div>
+                    <label for="weight">Berat Badan (kg)</label>
+                    <input type="number" id="weight" name="weight"
+                        placeholder="Contoh: 70" min="1" step="0.1" required>
+                </div>
+
+                <div>
+                    <label for="height">Tinggi Badan (cm)</label>
+                    <input type="number" id="height" name="height"
+                        placeholder="Contoh: 175" min="1" required>
+                </div>
+
+                <div>
+                    <label for="activity">Tingkat Aktivitas</label>
+                    <select id="activity" name="activity" required>
+                        <option value="">Pilih aktivitas</option>
+                        <option value="1.2">Jarang olahraga</option>
+                        <option value="1.375">Olahraga ringan (1-3 hari/minggu)</option>
+                        <option value="1.55">Olahraga sedang (3-5 hari/minggu)</option>
+                        <option value="1.725">Olahraga berat (6-7 hari/minggu)</option>
+                        <option value="1.9">Aktivitas sangat berat</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="goal">Tujuan Fitness</label>
+                    <select id="goal" name="goal" required>
+                        <option value="">Pilih tujuan</option>
+                        <option value="cutting">Cutting (menurunkan lemak)</option>
+                        <option value="maintenance">Maintenance (mempertahankan berat)</option>
+                        <option value="bulking">Bulking (menambah massa tubuh)</option>
+                    </select>
+                </div>
+
+                <button type="submit">Hitung Kebutuhan Nutrisi</button>
+
+            </form>
+
+            <div id="calculator-result">
+                <h3>Hasil Perhitungan</h3>
+
+                <article>
+                    <h4>BMR</h4>
+                    <p id="bmr-result">- kcal</p>
+                </article>
+
+                <article>
+                    <h4>TDEE</h4>
+                    <p id="tdee-result">- kcal</p>
+                </article>
+
+                <article>
+                    <h4>Target Kalori</h4>
+                    <p id="target-calorie-result">- kcal</p>
+                </article>
+
+                <article>
+                    <h4>Target Protein</h4>
+                    <p id="target-protein-result">- gram</p>
+                </article>
+            </div>
+
+        </section>
+
+
+        <!-- PROGRESS TRACKER -->
+        <section id="progress">
+            <h2>Progress Tracker</h2>
+            <p>Pantau perkembangan tubuhmu secara berkala.</p>
+
+            <form id="progress-form">
+
+                <div>
+                    <label for="progress-date">Tanggal</label>
+                    <input type="date" id="progress-date" name="progress-date">
+                </div>
+
+                <div>
+                    <label for="progress-weight">Berat Badan (kg)</label>
+                    <input type="number" id="progress-weight"
+                        name="progress-weight" step="0.1" min="1">
+                </div>
+
+                <div>
+                    <label for="progress-notes">Catatan</label>
+                    <textarea id="progress-notes" name="progress-notes"
+                        placeholder="Tuliskan perkembanganmu..."></textarea>
+                </div>
+
+                <button type="submit">Simpan Progress</button>
+
+            </form>
+
+            <h3>Riwayat Progress</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Berat Badan</th>
+                        <th>Catatan</th>
+                    </tr>
+                </thead>
+
+                <tbody id="progress-list">
+                    <tr>
+                        <td colspan="3">Belum ada riwayat progress.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 FITTRACK - Workout & Nutrition Planner</p>
+        <p>Consistency is the key to progress.</p>
+    </footer>
+
+</body>
+</html>
