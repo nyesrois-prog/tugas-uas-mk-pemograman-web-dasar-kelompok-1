@@ -5,192 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Workout Planner - Atur jadwal latihan, hitung kebutuhan kalori dan protein, serta pantau progres fitness.">
-    <title>FitTrack - Workout Planner</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-    <style>
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
-/* FitTrack: warna diambil dari piringan barbel */
-:root {
-  --bg: #eef0f3; --surface: #fff; --text: #17202e; --muted: #5d6878; --line: #d5dae2;
-  --iron: #17202e; --red: #d3343c; --blue: #2460c4; --yellow: #e5ac12; --green: #238a55;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #10151d; --surface: #19212d; --text: #e8ecf2; --muted: #9da8b9; --line: #2d3848;
-    --iron: #080b10; color-scheme: dark;
-  }
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-body { background: var(--bg); color: var(--text); font: 400 1rem/1.6 Barlow, system-ui, sans-serif; }
-h1, h2, h3, h4 { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; line-height: 1.15; }
-h2 { font-size: 2.25rem; }
-h3 { font-size: 1.35rem; }
-section > p { color: var(--muted); margin-bottom: 1.25rem; }
-section > h3 { margin: 2rem 0 .75rem; }
-
-/* Header */
-header {
-  position: sticky; top: 0; z-index: 10;
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem;
-  padding: .75rem max(1rem, calc((100% - 1100px) / 2));
-  background: var(--iron); color: #fff; border-bottom: 4px solid var(--red);
-}
-.logo h1 { font-size: 1.75rem; }
-.logo p { font-size: .85rem; color: #aab4c4; }
-nav ul { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; }
-nav a { display: block; padding: .4rem .75rem; color: #fff; text-decoration: none; font-weight: 500; border-radius: 4px; }
-nav a:hover { background: #ffffff1f; }
-
-main { max-width: 1100px; margin: auto; padding: 0 1rem; }
-section { padding: 2.5rem 0; border-bottom: 1px solid var(--line); }
-section:last-child { border: 0; }
-
-/* Kartu */
-.dashboard-cards, .workout-schedule, .nutrition-summary, #calculator-result {
-  display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-}
-.card, .workout-day, .nutrition-summary article, #calculator-result article, form {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem;
-}
-
-/* Dashboard */
-.card { border-top: 8px solid var(--red); }
-.card:nth-child(2) { border-top-color: var(--blue); }
-.card:nth-child(3) { border-top-color: var(--yellow); }
-.card:nth-child(4) { border-top-color: var(--green); }
-.card p { color: var(--muted); }
-.card h3 + p, #calories-consumed, #protein-consumed, #calculator-result article p {
-  font: 700 2.5rem/1.2 "Barlow Condensed", "Arial Narrow", sans-serif; color: var(--text);
-}
-
-/* Jadwal workout */
-.workout-day { --plate: var(--red); display: flex; flex-direction: column; gap: .75rem; border-left: 8px solid var(--plate); }
-.workout-day:nth-child(2) { --plate: var(--blue); }
-.workout-day:nth-child(3) { --plate: var(--yellow); }
-.workout-day:nth-child(5) { --plate: var(--green); }
-.workout-day:nth-child(6) { --plate: var(--blue); }
-.workout-day:nth-child(4), .workout-day:nth-child(7) { --plate: var(--muted); border-style: dashed; border-left-style: solid; background: transparent; }
-.workout-day ul { list-style: none; }
-.workout-day li { padding: .35rem 0; border-bottom: 1px solid var(--line); }
-.workout-day label { display: flex; align-items: center; gap: .6rem; margin-top: auto; padding-top: .5rem; font-weight: 600; cursor: pointer; }
-.workout-day input { width: 1.25rem; height: 1.25rem; accent-color: var(--green); }
-.workout-day:has(input:checked) { border-color: var(--green); background: color-mix(in srgb, var(--green) 12%, var(--surface)); }
-
-/* Progress bar */
-progress { width: 100%; height: 14px; margin-top: .75rem; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: var(--line); }
-progress::-webkit-progress-bar { background: var(--line); }
-progress::-webkit-progress-value { background: var(--red); }
-progress::-moz-progress-bar { background: var(--red); }
-#protein-progress::-webkit-progress-value { background: var(--blue); }
-#protein-progress::-moz-progress-bar { background: var(--blue); }
-
-/* Form */
-form { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: end; }
-label { display: block; font-weight: 500; }
-input:not([type="checkbox"]), select, textarea {
-  width: 100%; min-height: 44px; margin-top: .25rem; padding: .55rem .75rem;
-  font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
-}
-textarea { resize: vertical; }
-#progress-form div:nth-child(3) { grid-column: 1 / -1; }
-button {
-  grid-column: 1 / -1; justify-self: start; min-height: 44px; padding: .6rem 1.5rem;
-  font: 600 1rem Barlow, system-ui, sans-serif; color: #fff; background: var(--red); border: 0; border-radius: 6px; cursor: pointer;
-}
-button:hover { filter: brightness(.9); }
-:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
-
-/* Hasil kalkulator */
-#calculator-result { margin-top: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-#calculator-result > h3 { grid-column: 1 / -1; }
-
-/* Tabel */
-table { width: 100%; border-collapse: collapse; background: var(--surface); margin-top: .5rem; }
-th, td { padding: .75rem; text-align: left; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
-th { background: var(--iron); color: #fff; font-weight: 600; }
-td[colspan] { text-align: center; color: var(--muted); padding: 1.5rem; }
-
-footer { text-align: center; padding: 2rem 1rem; background: var(--iron); color: #aab4c4; }
-
-@media (max-width: 600px) {
-  html { scroll-padding-top: 160px; }
-  h2 { font-size: 1.9rem; }
-  nav a { padding: .25rem .5rem; font-size: .9rem; }
-  button { justify-self: stretch; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-/* ===== Tema portal (tosca) ===== */
-:root {
-  --bg: #f4f5f5; --surface: #fff; --text: #3f4a4f; --muted: #6b767b; --line: #e3e7e8;
-  --teal: #04807a; --lime: #d9e22f; --iron: var(--teal);
-  --red: var(--teal); --blue: var(--teal); --yellow: #c9b400; --green: #238a55;
-  color-scheme: light;
-}
-body, h1, h2, h3, h4, button, .card h3 + p, #calories-consumed, #protein-consumed, #calculator-result article p {
-  font-family: Montserrat, system-ui, sans-serif;
-}
-
-/* Header dua baris */
-header { flex-direction: column; align-items: stretch; gap: 0; padding: 0; border: 0; background: #fff; box-shadow: 0 2px 6px #0000001a; }
-.logo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; background: var(--teal); padding: .8rem max(1rem, calc((100% - 1100px) / 2)); }
-.logo h1 { font-size: 1.5rem; }
-.logo h1::before { content: "✚ "; color: var(--lime); }
-.logo p { color: #fff; font-size: 1.2rem; font-style: italic; font-weight: 700; }
-nav { padding: .5rem max(1rem, calc((100% - 1100px) / 2)); }
-nav a { color: var(--text); font-size: .85rem; font-weight: 700; text-transform: uppercase; }
-nav a::before { content: "●"; color: var(--teal); margin-right: .4rem; }
-nav a:hover { background: #04807a14; }
-
-/* Bar informasi terkini */
-main::before {
-  content: "INFORMASI TERKINI  \00a0 • Catat latihanmu  • Penuhi target protein  • Istirahat yang cukup";
-  display: block; margin-top: 1rem; padding: .5rem 1rem; white-space: pre-wrap; font-size: .8rem; font-weight: 600; color: var(--text);
-}
-main::before { background: #fff; border-left: .6rem solid var(--teal); }
-
-section { border: 0; padding: 2rem 0; }
-h2 { text-align: center; text-transform: uppercase; font-size: 1.25rem; margin-bottom: .5rem; }
-section > p { text-align: center; }
-
-/* Banner utama */
-#dashboard { display: flex; flex-direction: column; padding-top: 1rem; }
-#dashboard > p {
-  order: -1; display: flex; align-items: flex-end; min-height: 300px; margin-bottom: 2rem; padding: 2rem; text-align: left;
-  font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 700; line-height: 1.35; color: #17202e;
-  background: linear-gradient(90deg, #04807a 0%, #9fdcc4aa 45%, #ffffff00 80%), url("banner.jpg") right center / cover, #cfeee2;
-}
-
-/* Kartu layanan */
-.card, .workout-day, .nutrition-summary article, #calculator-result article, form {
-  border: 0; box-shadow: 0 2px 10px #00000012;
-}
-.card { text-align: center; padding: 1.75rem 1rem; }
-.card::before { content: "🔥"; display: block; font-size: 2.75rem; margin-bottom: .75rem; }
-.card:nth-child(2)::before { content: "🥚"; }
-.card:nth-child(3)::before { content: "🏋️"; }
-.card:nth-child(4)::before { content: "⚖️"; }
-.card h3 { font-size: .9rem; font-weight: 500; text-transform: uppercase; }
-.card h3 + p { font-size: 1.6rem; color: var(--teal); margin-top: .5rem; }
-.card p { font-size: .85rem; }
-.workout-day, .workout-day:nth-child(n) { border: 0; border-top: 4px solid var(--teal); background: #fff; }
-.workout-day h3 { font-size: 1rem; color: var(--teal); }
-th { background: var(--teal); }
-footer { color: #fff; }
-
-@media (max-width: 600px) {
-  html { scroll-padding-top: 190px; }
-  .logo { grid-template-columns: 1fr; text-align: center; gap: 0; }
-  .logo p { font-size: .9rem; }
-  nav a { font-size: .75rem; }
-  #dashboard > p { min-height: 220px; padding: 1rem; }
-}
-
-</style>
+    <title>jadwal workout &amp; kalkulasi nutrisi</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -198,8 +14,7 @@ footer { color: #fff; }
     <!-- HEADER -->
     <header>
         <div class="logo">
-            <h1>FITTRACK</h1>
-            <p>Workout & Nutrition Planner</p>
+            <h1>jadwal workout &amp; kalkulasi nutrisi</h1>
         </div>
 
         <nav>
@@ -220,7 +35,7 @@ footer { color: #fff; }
         <!-- DASHBOARD -->
         <section id="dashboard">
             <h2>Dashboard</h2>
-            <p>Selamat datang di FitTrack! Pantau perjalanan fitness kamu.</p>
+            <p>Selamat datang di jadwal workout &amp; kalkulasi nutrisi, pantau perjalanan fitness kamu.</p>
 
             <div class="dashboard-cards">
 
@@ -355,7 +170,7 @@ footer { color: #fff; }
 
         <!-- NUTRITION TRACKER -->
         <section id="nutrition">
-            <h2>Nutrition Tracker</h2>
+            <h2>Nutrition Workout</h2>
             <p>Pantau konsumsi kalori dan protein harian.</p>
 
             <div class="nutrition-summary">
@@ -460,11 +275,9 @@ footer { color: #fff; }
                     <label for="activity">Tingkat Aktivitas</label>
                     <select id="activity" name="activity" required>
                         <option value="">Pilih aktivitas</option>
-                        <option value="1.2">Jarang olahraga</option>
                         <option value="1.375">Olahraga ringan (1-3 hari/minggu)</option>
                         <option value="1.55">Olahraga sedang (3-5 hari/minggu)</option>
                         <option value="1.725">Olahraga berat (6-7 hari/minggu)</option>
-                        <option value="1.9">Aktivitas sangat berat</option>
                     </select>
                 </div>
 
@@ -473,7 +286,6 @@ footer { color: #fff; }
                     <select id="goal" name="goal" required>
                         <option value="">Pilih tujuan</option>
                         <option value="cutting">Cutting (menurunkan lemak)</option>
-                        <option value="maintenance">Maintenance (mempertahankan berat)</option>
                         <option value="bulking">Bulking (menambah massa tubuh)</option>
                     </select>
                 </div>
@@ -511,7 +323,7 @@ footer { color: #fff; }
 
         <!-- PROGRESS TRACKER -->
         <section id="progress">
-            <h2>Progress Tracker</h2>
+            <h2>Progres Workout &amp; Kalkulasi Nutrisi</h2>
             <p>Pantau perkembangan tubuhmu secara berkala.</p>
 
             <form id="progress-form">
@@ -562,8 +374,8 @@ footer { color: #fff; }
 
     <!-- FOOTER -->
     <footer>
-        <p>&copy; 2026 FITTRACK - Workout & Nutrition Planner</p>
-        <p>Consistency is the key to progress.</p>
+        <p>jadwal workout &amp; kalkulasi nutrisi</p>
+        <p>Maulana Ijabah (4125039), Muhammad Faisol Ilmi (4125037), Muhammad Rois Roihanul Ihsan (4125046)</p>
     </footer>
 
 </body>
